@@ -1,0 +1,16 @@
+# Arquivos do sistema operacional e do editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+
+# Arquivos temporários
+*.log
+*.tmp
+~$*
+
+# Exportações locais do histórico
+historico-paletizacao-*.csv
+
+# Arquivos temporários gerados pelo assistente
+Claude outputs/

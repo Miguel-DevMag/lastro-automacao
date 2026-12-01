@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Segurança: só recursos locais, sem scripts ou estilos inline -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Lastro Automação — painel de monitoramento do processo de paletização">
+  <title>Lastro Automação · Monitoramento de Paletização</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- Ícones Lucide (licença ISC) embutidos como sprite -->
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" focusable="false"><defs>
+  <linearGradient id="gradLogo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6aa5ff"/><stop offset="1" stop-color="#2b5fe6"/></linearGradient>
+  <symbol id="logo" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#0f1a2c"/><path d="M20 6 33 12.5 20 19 7 12.5Z" fill="url(#gradLogo)"/><circle cx="20" cy="12.5" r="3.4" fill="#0b1424"/><circle cx="21.3" cy="11.3" r="1.05" fill="#ffffff"/><path d="M7 19.2 20 25.7 33 19.2" fill="none" stroke="url(#gradLogo)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/><path d="M7 25.8 20 32.3 33 25.8" fill="none" stroke="url(#gradLogo)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></symbol>
+  <symbol id="i-arrow-right-from-line" viewBox="0 0 24 24"><path d="M3 5v14" /><path d="M21 12H7" /><path d="m15 18 6-6-6-6" /></symbol>
+  <symbol id="i-arrow-right-to-line" viewBox="0 0 24 24"><path d="M17 12H3" /><path d="m11 18 6-6-6-6" /><path d="M21 5v14" /></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0" /><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></symbol>
+  <symbol id="i-boxes" viewBox="0 0 24 24"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z" /><path d="m7 16.5-4.74-2.85" /><path d="m7 16.5 5-3" /><path d="M7 16.5v5.17" /><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z" /><path d="m17 16.5-5-3" /><path d="m17 16.5 4.74-2.85" /><path d="M17 16.5v5.17" /><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z" /><path d="M12 8 7.26 5.15" /><path d="m12 8 4.74-2.85" /><path d="M12 13.5V8" /></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
+  <symbol id="i-circle-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><line x1="12" x2="12" y1="8" y2="12" /><line x1="12" x2="12.01" y1="16" y2="16" /></symbol>
+  <symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="m16 9-5.5 5.5L8 12" /></symbol>
+  <symbol id="i-circle-pause" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><line x1="10" x2="10" y1="15" y2="9" /><line x1="14" x2="14" y1="15" y2="9" /></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><path d="M12 20v2" /><path d="M12 2v2" /><path d="M17 20v2" /><path d="M17 2v2" /><path d="M2 12h2" /><path d="M2 17h2" /><path d="M2 7h2" /><path d="M20 12h2" /><path d="M20 17h2" /><path d="M20 7h2" /><path d="M7 20v2" /><path d="M7 2v2" /><rect x="4" y="4" width="16" height="16" rx="2" /><rect x="8" y="8" width="8" height="8" rx="1" /></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></symbol>
+  <symbol id="i-factory" viewBox="0 0 24 24"><path d="M12 16h.01" /><path d="M16 16h.01" /><path d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z" /><path d="M8 16h.01" /></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528" /></symbol>
+  <symbol id="i-flask-conical" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /><path d="M6.453 15h11.094" /><path d="M8.5 2h7" /></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4" /><path d="M3.34 19a10 10 0 1 1 17.32 0" /></symbol>
+  <symbol id="i-hand-grab" viewBox="0 0 24 24"><path d="M18 11.5V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1.4" /><path d="M14 10V8a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2" /><path d="M10 9.9V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v5" /><path d="M6 14a2 2 0 0 0-2-2a2 2 0 0 0-2 2" /><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8 2 2 0 1 1 4 0" /></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /><path d="M12 7v5l4 2" /></symbol>
+  <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14" /><path d="M5 2h14" /><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol>
+  <symbol id="i-list-checks" viewBox="0 0 24 24"><path d="M13 5h8" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="m3 17 2 2 4-4" /><path d="m3 7 2 2 4-4" /></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol>
+  <symbol id="i-log-out" viewBox="0 0 24 24"><path d="m16 17 5-5-5-5" /><path d="M21 12H9" /><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /></symbol>
+  <symbol id="i-maximize" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3" /><path d="M21 8V5a2 2 0 0 0-2-2h-3" /><path d="M3 16v3a2 2 0 0 0 2 2h3" /><path d="M16 21h3a2 2 0 0 0 2-2v-3" /></symbol>
+  <symbol id="i-minimize" viewBox="0 0 24 24"><path d="M8 3v3a2 2 0 0 1-2 2H3" /><path d="M21 8h-3a2 2 0 0 1-2-2V3" /><path d="M3 16h3a2 2 0 0 1 2 2v3" /><path d="M16 21v-3a2 2 0 0 1 2-2h3" /></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol>
+  <symbol id="i-move-3d" viewBox="0 0 24 24"><path d="M5 3v16h16" /><path d="m5 19 6-6" /><path d="m2 6 3-3 3 3" /><path d="m18 16 3 3-3 3" /></symbol>
+  <symbol id="i-octagon-x" viewBox="0 0 24 24"><path d="m15 9-6 6" /><path d="M2.586 16.726A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2h6.624a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586z" /><path d="m9 9 6 6" /></symbol>
+  <symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /><path d="M12 22V12" /><polyline points="3.29 7 12 12 20.71 7" /><path d="m7.5 4.27 9 5.15" /></symbol>
+  <symbol id="i-package-check" viewBox="0 0 24 24"><path d="M12 22V12" /><path d="m16 17 2 2 4-4" /><path d="M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753" /><path d="M3.29 7 12 12l8.71-5" /><path d="m7.5 4.27 8.997 5.148" /></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1" /><rect x="5" y="3" width="5" height="18" rx="1" /></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol>
+  <symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></symbol>
+  <symbol id="i-scan-line" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /><path d="M7 12h10" /></symbol>
+  <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></symbol>
+  <symbol id="i-siren" viewBox="0 0 24 24"><path d="M7 18v-6a5 5 0 1 1 10 0v6" /><path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z" /><path d="M21 12h1" /><path d="M18.5 4.5 18 5" /><path d="M2 12h1" /><path d="M12 2v1" /><path d="m4.929 4.929.707.707" /><path d="M12 12v6" /></symbol>
+  <symbol id="i-sliders-horizontal" viewBox="0 0 24 24"><path d="M10 5H3" /><path d="M12 19H3" /><path d="M14 3v4" /><path d="M16 17v4" /><path d="M21 12h-9" /><path d="M21 19h-5" /><path d="M21 5h-7" /><path d="M8 10v4" /><path d="M8 12H3" /></symbol>
+  <symbol id="i-square-stack" viewBox="0 0 24 24"><path d="M4 10c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h4c1.1 0 2 .9 2 2" /><path d="M10 16c-1.1 0-2-.9-2-2v-4c0-1.1.9-2 2-2h4c1.1 0 2 .9 2 2" /><rect width="8" height="8" x="14" y="14" rx="2" /></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></symbol>
+  <symbol id="i-trending-down" viewBox="0 0 24 24"><path d="M16 17h6v-6" /><path d="m22 17-8.5-8.5-5 5L2 7" /></symbol>
+  <symbol id="i-trending-up" viewBox="0 0 24 24"><path d="M16 7h6v6" /><path d="m22 7-8.5 8.5-5-5L2 17" /></symbol>
+  <symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></symbol>
+  <symbol id="i-user-cog" viewBox="0 0 24 24"><path d="M10 15H6a4 4 0 0 0-4 4v2" /><path d="m14.305 16.53.923-.382" /><path d="m15.228 13.852-.923-.383" /><path d="m16.852 12.228-.383-.923" /><path d="m16.852 17.772-.383.924" /><path d="m19.148 12.228.383-.923" /><path d="m19.53 18.696-.382-.924" /><path d="m20.772 13.852.924-.383" /><path d="m20.772 16.148.924.383" /><circle cx="18" cy="15" r="3" /><circle cx="9" cy="7" r="4" /></symbol>
+  <symbol id="i-volume-2" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /><path d="M16 9a5 5 0 0 1 0 6" /><path d="M19.364 18.364a9 9 0 0 0 0-12.728" /></symbol>
+  <symbol id="i-volume-x" viewBox="0 0 24 24"><path d="M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298z" /><path d="m16.5 14.5 5-5" /><path d="m16.5 9.5 5 5" /></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M12 20h.01" /><path d="M2 8.82a15 15 0 0 1 20 0" /><path d="M5 12.859a10 10 0 0 1 14 0" /><path d="M8.5 16.429a5 5 0 0 1 7 0" /></symbol>
+  <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M12 20h.01" /><path d="M8.5 16.429a5 5 0 0 1 7 0" /><path d="M5 12.859a10 10 0 0 1 5.17-2.69" /><path d="M19 12.859a10 10 0 0 0-2.007-1.523" /><path d="M2 8.82a15 15 0 0 1 4.177-2.643" /><path d="M22 8.82a15 15 0 0 0-11.288-3.764" /><path d="m2 2 20 20" /></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" /></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z" /></symbol>
+</defs></svg>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="app" id="app">
+  <!-- Faixa de falha crítica -->
+  <div class="faixa-alarme" id="faixaAlarme" role="alert" hidden>
+    <svg class="ico ico-l" aria-hidden="true"><use href="#i-siren"/></svg>
+    <div class="faixa-texto">
+      <strong id="faixaTitulo">Falha</strong>
+      <span id="faixaCausa"></span>
+    </div>
+    <button type="button" class="btn btn-claro" id="faixaReconhecer">
+      <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Reconhecer</span>
+    </button>
+  </div>
+  
+  <!-- Aviso de perda de comunicação -->
+  <div class="faixa-comunicacao" id="faixaComunicacao" role="alert" hidden>
+    <svg class="ico" aria-hidden="true"><use href="#i-wifi-off"/></svg>
+    <span>Sem comunicação com a célula. Os dados exibidos podem estar desatualizados (última leitura às <strong id="ultimaLeitura">--:--:--</strong>).</span>
+  </div>
+
+  <!-- Cabeçalho -->
+  <header class="topo">
+    <div class="marca">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><use href="#logo"/></svg>
+      <div class="marca-textos">
+        <span class="marca-nome" data-cfg="sistema">Lastro Automação</span>
+        <span class="marca-sub" data-cfg="slogan">Monitoramento de Paletização</span>
+      </div>
+    </div>
+
+    <dl class="topo-info">
+      <div><dt>Linha</dt><dd data-cfg="linha">—</dd></div>
+      <div><dt>Lote</dt><dd id="topoLote">—</dd></div>
+      <div><dt>Produto</dt><dd id="topoProduto">—</dd></div>
+      <div><dt>Turno</dt><dd id="topoTurno">—</dd></div>
+    </dl>
+
+    <div class="topo-acoes">
+      <span class="selo-simulado" title="Todos os valores são gerados por simulação">
+        <svg class="ico" aria-hidden="true"><use href="#i-flask-conical"/></svg>Dados simulados
+      </span>
+      <span class="conexao" id="conexao" data-estado="ok">
+        <svg class="ico" aria-hidden="true"><use href="#i-wifi"/></svg><span id="conexaoTexto">Conectado</span>
+      </span>
+      <time class="relogio mono" id="relogio">--:--:--</time>
+      <button type="button" class="btn-icone" id="btnSom" aria-label="Desligar som dos alarmes" title="Som dos alarmes">
+        <svg class="ico" aria-hidden="true"><use href="#i-volume-2"/></svg>
+      </button>
+      <button type="button" class="btn-icone" id="btnTema" aria-label="Alternar tema claro e escuro" title="Tema">
+        <svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+      <button type="button" class="btn-icone" id="btnTelaCheia" aria-label="Tela cheia" title="Tela cheia">
+        <svg class="ico" aria-hidden="true"><use href="#i-maximize"/></svg>
+      </button>
+      <button type="button" class="btn btn-secundario" id="btnSimulacao" hidden aria-controls="gaveta" aria-expanded="false">
+        <svg class="ico" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg><span>Simulação</span>
+      </button>
+      <div class="usuario">
+        <span class="usuario-avatar" id="usuarioAvatar">--</span>
+        <div class="usuario-textos">
+          <span class="usuario-nome" id="usuarioNome">—</span>
+          <span class="usuario-perfil" id="usuarioPerfil">—</span>
+        </div>
+        <button type="button" class="btn-icone" id="btnSair" aria-label="Trocar operador" title="Trocar operador">
+          <svg class="ico" aria-hidden="true"><use href="#i-log-out"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="painel" id="conteudo">
+    <!-- Status do sistema -->
+    <section class="card status" id="cardStatus" data-estado="AGUARDANDO" aria-labelledby="statusTitulo">
+      <div class="status-icone"><svg class="ico" id="statusIcone" aria-hidden="true"><use href="#i-hourglass"/></svg></div>
+      <div class="status-corpo">
+        <span class="rotulo">Status do sistema</span>
+        <h1 class="status-titulo" id="statusTitulo" aria-live="polite">Aguardando</h1>
+        <p class="status-motivo" id="statusMotivo">—</p>
+      </div>
+      <div class="status-tempo">
+        <span class="rotulo">No estado há</span>
+        <span class="mono" id="statusTempo">00:00</span>
+        <span class="velocidade" id="statusVelocidade" hidden>2x</span>
+      </div>
+      <div class="status-ciclo" aria-hidden="true"><span id="statusCiclo"></span></div>
+    </section>
+
+    <!-- Indicadores -->
+    <section class="card kpi kpi-lote" aria-labelledby="kpiLoteTitulo">
+      <header class="card-topo"><svg class="ico" aria-hidden="true"><use href="#i-boxes"/></svg><h2 id="kpiLoteTitulo">Caixas do lote</h2></header>
+      <div class="kpi-lote-corpo">
+        <div class="anel">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <circle class="anel-fundo" cx="50" cy="50" r="42"/>
+            <circle class="anel-valor" id="anelValor" cx="50" cy="50" r="42" pathLength="100"/>
+          </svg>
+          <span class="anel-texto mono" id="kpiPercentual">0%</span>
+        </div>
+        <div>
+          <div class="kpi-valor mono"><span id="kpiPaletizadas">0</span><span class="kpi-de">/ <span id="kpiPrevistas">0</span></span></div>
+          <p class="kpi-sub"><strong class="mono" id="kpiRestantes">0</strong> restantes</p>
+          <p class="kpi-sub kpi-sub-c">Término ≈ <strong class="mono" id="kpiEta">—</strong></p>
+          <p class="formula" title="Percentual de produção = caixas paletizadas ÷ caixas previstas × 100">% = paletizadas ÷ previstas</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card kpi" aria-labelledby="kpiPaleteTitulo">
+      <header class="card-topo"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg><h2 id="kpiPaleteTitulo">Palete atual</h2></header>
+      <div class="kpi-valor mono"><span id="kpiNoPalete">0</span><span class="kpi-de">/ <span id="kpiPorPalete">0</span></span></div>
+      <div class="barra"><span id="barraPalete"></span></div>
+      <p class="kpi-sub">Palete <strong id="kpiPaleteNum">1</strong> de <span id="kpiPaletes">1</span> · Camada <strong id="kpiCamada">1</strong> de <span id="kpiCamadas">1</span></p>
+    </section>
+
+    <section class="card kpi" aria-labelledby="kpiRitmoTitulo">
+      <header class="card-topo"><svg class="ico" aria-hidden="true"><use href="#i-gauge"/></svg><h2 id="kpiRitmoTitulo">Ritmo</h2></header>
+      <div class="kpi-valor mono"><span id="kpiRitmo">—</span><span class="kpi-unidade">cx/min</span></div>
+      <p class="meta" id="metaRitmo"></p>
+      <p class="kpi-sub">Ciclo médio <strong class="mono" id="kpiCiclo">—</strong> · paletes no turno <strong class="mono" id="kpiPaletesTurno">0</strong></p>
+    </section>
+
+    <section class="card kpi" aria-labelledby="kpiDispTitulo">
+      <header class="card-topo"><svg class="ico" aria-hidden="true"><use href="#i-trending-up"/></svg><h2 id="kpiDispTitulo">Disponibilidade</h2></header>
+      <div class="kpi-valor mono"><span id="kpiDisp">—</span><span class="kpi-unidade">%</span></div>
+      <p class="meta" id="metaDisp"></p>
+      <p class="kpi-sub">Operando <strong class="mono" id="kpiOperando">00:00</strong> de <span class="mono" id="kpiAtivo">00:00</span></p>
+      <p class="kpi-sub"><span class="pilula crit" id="kpiFalhas">0 falhas</span><span class="pilula aten" id="kpiParadas">0 paradas</span></p>
+    </section>
+
+    <!-- Formação do palete -->
+    <section class="card palete-card" aria-labelledby="paleteTitulo">
+      <header class="card-topo">
+        <svg class="ico" aria-hidden="true"><use href="#i-package"/></svg>
+        <h2 id="paleteTitulo">Formação do palete</h2>
+        <span class="tag" id="paleteTag">Palete 1 de 1</span>
+        <ul class="legenda" aria-label="Legenda">
+          <li><span class="leg leg-caixa"></span>Posicionada</li>
+          <li><span class="leg leg-ultima"></span>Última</li>
+          <li><span class="leg leg-proxima"></span>Próxima</li>
+        </ul>
+      </header>
+      <div class="palete-vista">
+        <svg id="paleteSvg" class="palete-svg" role="img" aria-label="Palete"></svg>
+        <div class="palete-completo" id="paleteCompleto" hidden>
+          <svg class="ico" aria-hidden="true"><use href="#i-package-check"/></svg>
+          <strong>Palete completo</strong>
+          <span id="paleteCompletoSub">Aguardando troca</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mapa da camada -->
+    <section class="card camada-card" aria-labelledby="camadaTitulo">
+      <header class="card-topo">
+        <svg class="ico" aria-hidden="true"><use href="#i-square-stack"/></svg>
+        <h2 id="camadaTitulo">Mapa da camada</h2>
+        <button type="button" class="btn-link" id="btnAcompanhar" hidden>
+          <svg class="ico" aria-hidden="true"><use href="#i-rotate-ccw"/></svg>Acompanhar
+        </button>
+      </header>
+      <div class="abas-camadas" id="abasCamadas" role="tablist" aria-label="Camadas do palete"></div>
+      <div class="grade-moldura">
+        <span class="grade-lado">Fundo</span>
+        <div class="grade-camada" id="gradeCamada" role="grid" aria-label="Posições da camada"></div>
+        <span class="grade-lado">Frente · lado do operador</span>
+      </div>
+      <p class="camada-resumo" id="camadaResumo">—</p>
+    </section>
+
+    <!-- Alertas -->
+    <section class="card alertas-card" aria-labelledby="alertasTitulo">
+      <header class="card-topo">
+        <svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg>
+        <h2 id="alertasTitulo">Alertas e falhas</h2>
+        <span class="contador mono" id="alertasContador" data-nivel="nenhum">0</span>
+      </header>
+      <ul class="lista-alertas" id="listaAlertas" aria-live="assertive"></ul>
+      <div class="vazio" id="alertasVazio">
+        <svg class="ico" aria-hidden="true"><use href="#i-shield-check"/></svg>
+        <strong>Nenhum alerta ativo</strong>
+        <span>A célula opera dentro do esperado.</span>
+      </div>
+    </section>
+
+    <!-- Equipamentos -->
+    <section class="card equip-card" aria-labelledby="equipTitulo">
+      <header class="card-topo">
+        <svg class="ico" aria-hidden="true"><use href="#i-factory"/></svg>
+        <h2 id="equipTitulo">Equipamentos da célula</h2>
+        <span class="tag tag-simulado">Simulado</span>
+      </header>
+      <div class="equipamentos" id="equipamentos"></div>
+    </section>
+
+    <!-- Histórico -->
+    <section class="card eventos-card" aria-labelledby="eventosTitulo">
+      <header class="card-topo">
+        <svg class="ico" aria-hidden="true"><use href="#i-history"/></svg>
+        <h2 id="eventosTitulo">Histórico de eventos</h2>
+        <button type="button" class="btn-link" id="btnExportar">
+          <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Exportar CSV
+        </button>
+      </header>
+      <div class="tabela-rolagem">
+        <table class="tabela">
+          <thead><tr><th scope="col">Hora</th><th scope="col">Evento</th><th scope="col">Responsável</th></tr></thead>
+          <tbody id="eventos"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <span>© 2026 <span data-cfg="empresa">VisioLastro</span> · <span data-cfg="sistema">Lastro Automação</span> v<span data-cfg="versao">1.0.0</span></span>
+    <span>Projeto acadêmico · Escola SENAI Roberto Simonsen · Desafio Festo do Brasil</span>
+  </footer>
+</div>
+
+<!-- Gaveta de simulação (somente supervisor) -->
+<aside class="gaveta" id="gaveta" aria-labelledby="gavetaTitulo" hidden>
+  <header class="gaveta-topo">
+    <div>
+      <span class="rotulo">Modo demonstração</span>
+      <h2 id="gavetaTitulo">Controles da simulação</h2>
+    </div>
+    <button type="button" class="btn-icone" id="btnFecharGaveta" aria-label="Fechar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </header>
+  <p class="gaveta-aviso"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>Estes comandos alteram apenas a simulação. Em produção, o painel não envia comandos à máquina.</p>
+
+  <div class="gaveta-grupo">
+    <h3>Operação</h3>
+    <div class="linha-botoes">
+      <button type="button" class="btn btn-primario" id="simIniciar"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>Iniciar lote</span></button>
+      <button type="button" class="btn btn-secundario" id="simPausar"><svg class="ico" aria-hidden="true"><use href="#i-pause"/></svg><span>Pausar</span></button>
+    </div>
+    <span class="rotulo">Velocidade da simulação</span>
+    <div class="segmentado" role="radiogroup" aria-label="Velocidade" id="simVelocidade">
+      <button type="button" role="radio" aria-checked="true" data-v="1">1x</button>
+      <button type="button" role="radio" aria-checked="false" data-v="2">2x</button>
+      <button type="button" role="radio" aria-checked="false" data-v="4">4x</button>
+    </div>
+    <label class="interruptor">
+      <input type="checkbox" id="simAutomaticas" checked>
+      <span class="interruptor-trilho"><span></span></span>
+      <span>Ocorrências automáticas (paradas e falhas aleatórias)</span>
+    </label>
+  </div>
+
+  <div class="gaveta-grupo">
+    <h3>Gerar ocorrência</h3>
+    <label class="campo">
+      <span>Tipo de falha</span>
+      <select id="simFalhaTipo"></select>
+    </label>
+    <div class="linha-botoes">
+      <button type="button" class="btn btn-perigo" id="simFalha"><svg class="ico" aria-hidden="true"><use href="#i-zap"/></svg><span>Gerar falha</span></button>
+      <button type="button" class="btn btn-secundario" id="simParada"><svg class="ico" aria-hidden="true"><use href="#i-circle-pause"/></svg><span>Gerar parada</span></button>
+    </div>
+    <div class="linha-botoes">
+      <button type="button" class="btn btn-secundario" id="simResolver"><svg class="ico" aria-hidden="true"><use href="#i-wrench"/></svg><span>Resolver falha</span></button>
+      <button type="button" class="btn btn-secundario" id="simComunicacao"><svg class="ico" aria-hidden="true"><use href="#i-wifi-off"/></svg><span>Cortar comunicação 8 s</span></button>
+    </div>
+  </div>
+
+  <form class="gaveta-grupo" id="formLote" novalidate>
+    <h3>Novo lote</h3>
+    <label class="campo"><span>Código do lote</span><input id="loteId" maxlength="20" autocomplete="off" spellcheck="false" required><small class="erro" data-erro="loteId"></small></label>
+    <label class="campo"><span>Produto</span><input id="loteProduto" maxlength="40" autocomplete="off"><small class="erro" data-erro="loteProduto"></small></label>
+    <div class="campos-4">
+      <label class="campo"><span>Colunas</span><input id="loteColunas" type="number" inputmode="numeric" required></label>
+      <label class="campo"><span>Linhas</span><input id="loteLinhas" type="number" inputmode="numeric" required></label>
+      <label class="campo"><span>Camadas</span><input id="loteCamadas" type="number" inputmode="numeric" required></label>
+      <label class="campo"><span>Paletes</span><input id="lotePaletes" type="number" inputmode="numeric" required></label>
+    </div>
+    <small class="erro" data-erro="loteNumeros"></small>
+    <p class="calculo" id="loteCalculo">—</p>
+    <button type="submit" class="btn btn-primario btn-largo"><svg class="ico" aria-hidden="true"><use href="#i-list-checks"/></svg><span>Configurar lote</span></button>
+  </form>
+</aside>
+
+<!-- Identificação do operador -->
+<dialog class="modal modal-login" id="dlgLogin" aria-labelledby="loginTitulo">
+  <form id="formLogin" novalidate>
+    <div class="login-marca">
+      <svg class="logo logo-g" viewBox="0 0 40 40" aria-hidden="true"><use href="#logo"/></svg>
+      <div>
+        <span class="marca-nome" data-cfg="sistema">Lastro Automação</span>
+        <span class="marca-sub" data-cfg="empresa">VisioLastro</span>
+      </div>
+    </div>
+    <h2 id="loginTitulo">Identificação do operador</h2>
+    <p class="modal-sub">Seu nome fica registrado nas ações realizadas no painel.</p>
+
+    <label class="campo">
+      <span>Nome</span>
+      <input id="loginNome" maxlength="40" autocomplete="name" required>
+      <small class="erro" data-erro="loginNome"></small>
+    </label>
+
+    <fieldset class="campo">
+      <legend>Perfil</legend>
+      <div class="perfis">
+        <label class="perfil-opcao">
+          <input type="radio" name="perfil" value="operador" checked>
+          <span><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg><strong>Operador</strong><small>Acompanha e reconhece alertas</small></span>
+        </label>
+        <label class="perfil-opcao">
+          <input type="radio" name="perfil" value="supervisor">
+          <span><svg class="ico" aria-hidden="true"><use href="#i-user-cog"/></svg><strong>Supervisor</strong><small>Também controla a simulação</small></span>
+        </label>
+      </div>
+    </fieldset>
+
+    <label class="campo">
+      <span>Turno</span>
+      <select id="loginTurno">
+        <option value="1">1º turno · 06h–14h</option>
+        <option value="2">2º turno · 14h–22h</option>
+        <option value="3">3º turno · 22h–06h</option>
+      </select>
+    </label>
+
+    <button type="submit" class="btn btn-primario btn-largo"><span>Entrar no painel</span><svg class="ico" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+    <p class="modal-nota"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>Identificação demonstrativa. Em produção, a autenticação é feita pelo servidor da empresa.</p>
+  </form>
+</dialog>
+
+<!-- Confirmação de ações -->
+<dialog class="modal" id="dlgConfirmar" aria-labelledby="confirmarTitulo">
+  <form method="dialog">
+    <h2 id="confirmarTitulo">Confirmar</h2>
+    <p class="modal-sub" id="confirmarTexto"></p>
+    <div class="linha-botoes fim">
+      <button type="submit" class="btn btn-secundario" value="nao">Cancelar</button>
+      <button type="submit" class="btn btn-primario" value="sim" id="confirmarSim">Confirmar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Mensagens rápidas -->
+<div class="avisos" id="avisos" aria-live="polite"></div>
+
+<script src="js/config.js" defer></script>
+<script src="js/seguranca.js" defer></script>
+<script src="js/indicadores.js" defer></script>
+<script src="js/simulador.js" defer></script>
+<script src="js/palete.js" defer></script>
+<script src="js/alertas.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

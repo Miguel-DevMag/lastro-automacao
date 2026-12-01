@@ -1,0 +1,43 @@
+1
+00:00:00,300 --> 00:00:05,300
+Na paletização automatizada, a máquina trabalha sozinha.
+
+2
+00:00:05,500 --> 00:00:10,300
+Mas o operador precisa entender, num olhar, o que está acontecendo.
+
+3
+00:00:10,600 --> 00:00:15,300
+Apresentamos o Lastro Automação, da VisioLastro.
+
+4
+00:00:15,600 --> 00:00:20,900
+Um painel web que mostra o status da célula: em operação, parada ou em falha.
+
+5
+00:00:21,100 --> 00:00:26,800
+Caixas paletizadas, quantas faltam, ritmo e disponibilidade, comparados com a meta.
+
+6
+00:00:27,100 --> 00:00:32,800
+O palete aparece em 3D, camada por camada, com a próxima posição destacada.
+
+7
+00:00:33,100 --> 00:00:39,300
+Quando ocorre uma falha, a tela inteira avisa: causa, ação recomendada e reconhecimento.
+
+8
+00:00:39,600 --> 00:00:45,300
+Se os dados param de chegar, o painel alerta: sem comunicação. Nada de número congelado.
+
+9
+00:00:45,600 --> 00:00:50,800
+Feito só com HTML, CSS e JavaScript: funciona offline e não comanda a máquina.
+
+10
+00:00:51,100 --> 00:00:55,800
+E já está pronto para dados reais, via OPC UA, Node-RED e WebSocket.
+
+11
+00:00:56,100 --> 00:00:59,600
+Lastro Automação. Enxergue cada camada.

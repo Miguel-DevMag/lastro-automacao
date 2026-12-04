@@ -23,7 +23,7 @@ nas resoluções 1920×1080, 1366×768 e 420×900 (celular), nos temas escuro e 
 | T14 | Trocar lote em operação | Configurar lote com a célula operando | Bloqueado com mensagem para pausar antes | Aprovado |
 | T15 | Novo lote com dados inválidos | Código "lt 01" ou 9 camadas | Erro no campo; lote não aceito | Aprovado |
 | T16 | Lotes de tamanhos diferentes | 4×5×5, 6×6×8 e 4×1×2 | Palete e mapa da camada se ajustam sem sair do cartão | Aprovado (após a correção M05) |
-| T17 | Exportar CSV | Clicar em "Exportar CSV" | Arquivo abre no Excel com acentos corretos | Aprovado |
+| T17 | Exportar CSV | Clicar em "Exportar CSV" | Arquivo .csv gerado em UTF-8 com BOM (acentos corretos no Excel), separado por ponto e vírgula | Aprovado |
 | T18 | Metas | Ritmo abaixo de 30 cx/min | Selo âmbar "abaixo"; acima da meta, selo verde | Aprovado |
 | T19 | Tema claro/escuro | Alternar o tema e recarregar a página | Preferência mantida | Aprovado |
 | T20 | Console do navegador | Executar todos os cenários | Nenhum erro de JavaScript nem de CSP | Aprovado |

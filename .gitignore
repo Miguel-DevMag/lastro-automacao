@@ -14,3 +14,6 @@ historico-paletizacao-*.csv
 
 # Arquivos temporários gerados pelo assistente
 Claude outputs/
+
+# Áudios temporários da narração
+entregas/narracao/temp/
